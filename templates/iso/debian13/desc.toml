@@ -16,7 +16,7 @@ vmname = "debian13-test"
 res_cpu = 4
 res_mem = 4096
 disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
-net_devs = [["tap-mps1", "vmbr1", "c2:9c:4a:d7:83:33"]]
+net_devs = [["tap-mps1", "vmbr1", "c2:9c:4a:d7:83:55"]]
 net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
 net_ports = [["2224", "22"]]
 

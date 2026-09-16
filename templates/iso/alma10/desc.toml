@@ -1,5 +1,5 @@
 [description]
-name = "alma9"
+name = "alma10"
 virtio_name = ""
 virtio_url = ""
 iso_name = "AlmaLinux-10.2-x86_64-minimal.iso"
@@ -12,11 +12,11 @@ enabled_overlays = []
 config_version = "0.0.10"
 
 [run]
-vmname = "alma9-test"
+vmname = "alma10-test"
 res_cpu = 4
 res_mem = 4096
 disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
-net_devs = [["tap-alma1", "vmbr1", "c2:9c:4a:d5:83:66"]]
+net_devs = [["tap-alma1", "vmbr1", "c2:9c:4a:d7:83:66"]]
 net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
 cdrom_boot_vanilla = true
 

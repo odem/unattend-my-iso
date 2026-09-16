@@ -1,0 +1,42 @@
+[description]
+name = "ubuntu2604"
+virtio_name = ""
+virtio_url = ""
+iso_name = "ubuntu-26.04.1-desktop-amd64.iso"
+iso_url = "https://releases.ubuntu.com/26.04.1/ubuntu-26.04.1-desktop-amd64.iso"
+iso_type = "linux"
+answerfile = ""
+path_postinstall = ""
+file_postinstall = ""
+enabled_overlays = []
+config_version = "0.0.10"
+
+[run]
+vmname = "ubuntu2604-test"
+res_cpu = 4
+res_mem = 4096
+disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
+net_devs = [["tap-ubu1", "vmbr1", "c2:9c:4a:d7:83:99"]]
+net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
+cdrom_boot_vanilla = true
+
+[addon_answerfile]
+answerfile_enabled = false
+
+[addon_postinstall]
+postinstall_enabled = false
+
+[addon_user]
+user_enabled = false
+
+[addon_grub]
+grub_enabled = false
+
+[addon_ssh]
+ssh_enabled = false
+
+[addon_cmd]
+cmd_enabled = false
+
+[addon_cloudinit]
+ci_enabled = false
