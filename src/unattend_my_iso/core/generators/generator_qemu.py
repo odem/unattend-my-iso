@@ -23,6 +23,7 @@ class UmiQemuCommands:
         command = self._create_invoke_args(args)
         command += self._create_sound_args(args)
         command += self._create_monitor_args(args, args_hv)
+        command += self._create_guestagent_args(args, args_hv)
         command += self._create_log_args(args, args_hv)
         command += self._create_cpu_args(args, args_hv)
         command += self._create_display_args(args, args_hv)
@@ -64,6 +65,22 @@ class UmiQemuCommands:
         generated = []
         if args.run.enable_monitor_socket:
             generated = ["-monitor", "unix:qemu-monitor-socket,server,nowait"]
+        return self.bashformat(args, generated)
+    
+    def _create_guestagent_args(
+        self, args: TaskConfig, args_hv: HypervisorArgs
+    ) -> list[str]:
+        generated = []
+        enableit = True
+        if enableit:
+            generated = [
+                 "-chardev", 
+                 "socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0",
+                 "-device", 
+                 "virtio-serial",
+                 "-device", 
+                 "virtserialport,chardev=qga0,name=org.qemu.guest_agent.0"
+            ]
         return self.bashformat(args, generated)
 
     def _create_log_args(self, args: TaskConfig, args_hv: HypervisorArgs) -> list[str]:

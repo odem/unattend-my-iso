@@ -380,6 +380,8 @@ class UmiHypervisorKvm(UmiHypervisorBase):
         cloudbase_config = self.vm_get_args_cloudbase(args)
         if args.run.cdrom_boot is True:
             cdrom = self.files._get_path_isofile(args)
+        if args.run.cdrom_boot_vanilla is True:
+            cdrom = self.files._get_path_isosource(args, template)
         return HypervisorArgs(
             args.target.template,
             template.iso_type,

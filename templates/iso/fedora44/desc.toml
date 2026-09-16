@@ -1,0 +1,42 @@
+[description]
+name = "fedora44"
+virtio_name = ""
+virtio_url = ""
+iso_name = "Fedora-Workstation-Live-44-1.7.x86_64.iso"
+iso_url = "https://mirror.netzwerge.de/fedora/linux/releases/44/Workstation/x86_64/iso/Fedora-Workstation-Live-44-1.7.x86_64.iso"
+iso_type = "linux"
+answerfile = ""
+path_postinstall = ""
+file_postinstall = ""
+enabled_overlays = []
+config_version = "0.0.10"
+
+[run]
+vmname = "fedora44-test"
+res_cpu = 4
+res_mem = 4096
+disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
+net_devs = [["tap-fed1", "vmbr1", "c2:9c:4a:d7:83:77"]]
+net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
+cdrom_boot_vanilla = true
+
+[addon_answerfile]
+answerfile_enabled = false
+
+[addon_postinstall]
+postinstall_enabled = false
+
+[addon_user]
+user_enabled = false
+
+[addon_grub]
+grub_enabled = false
+
+[addon_ssh]
+ssh_enabled = false
+
+[addon_cmd]
+cmd_enabled = false
+
+[addon_cloudinit]
+ci_enabled = false

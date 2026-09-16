@@ -1093,6 +1093,13 @@ class CommandlineReader:
             help="Use cdrom to boot vm (true or false)",
         )
         group_target.add_argument(
+            "-rbCv",
+            "--cdrom_boot_vanilla",
+            type=bool,
+            default=None,
+            help="Use vanilla cdrom path to boot vm",
+        )
+        group_target.add_argument(
             "-rV",
             "--uefi_ovmf_vars",
             type=str,

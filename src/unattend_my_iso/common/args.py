@@ -42,6 +42,7 @@ class RunArgs(ArgumentBase):
     secure_boot: bool = True
     uefi_boot: bool = True
     cdrom_boot: bool = True
+    cdrom_boot_vanilla: bool = False
 
     vga_type: str = ""
     daemonize: bool = True
