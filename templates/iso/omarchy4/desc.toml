@@ -1,0 +1,43 @@
+[description]
+name = "omarchy4"
+virtio_name = ""
+virtio_url = ""
+iso_name = "omarchy-4.0.4.iso"
+iso_url = "https://iso.omarchy.org/omarchy-4.0.4.iso"
+iso_type = "linux"
+answerfile = ""
+path_postinstall = ""
+file_postinstall = ""
+enabled_overlays = []
+config_version = "0.0.10"
+
+[run]
+vmname = "omarchy4-test"
+res_cpu = 8
+res_mem = 8192
+disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
+net_devs = [["tap-oma1", "vmbr1", "c2:9c:4a:d7:83:aa"]]
+net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
+cdrom_boot_vanilla = true
+secure_boot = true
+
+[addon_answerfile]
+answerfile_enabled = false
+
+[addon_postinstall]
+postinstall_enabled = false
+
+[addon_user]
+user_enabled = false
+
+[addon_grub]
+grub_enabled = false
+
+[addon_ssh]
+ssh_enabled = false
+
+[addon_cmd]
+cmd_enabled = false
+
+[addon_cloudinit]
+ci_enabled = false
