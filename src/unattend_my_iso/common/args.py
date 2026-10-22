@@ -136,7 +136,10 @@ class AddonArgsAnswerFile(ArgumentBase):
         "adduser",
         "libpcap0.8t64",
         "libssl3t64",
-        "tcpdump"
+        "tcpdump",
+        "sudo",
+        "acl",
+        "python3"
     ])
 
 

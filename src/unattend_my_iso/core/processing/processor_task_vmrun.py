@@ -18,6 +18,7 @@ class TaskProcessorVmRun(TaskProcessorBase):
 
     def task_vm_start(self, args: TaskConfig, template: TemplateConfig) -> TaskResult:
         hyperargs = self.hvrunner.vm_get_args(args, template)
+        #print(f"HYPERARGS: {hyperargs.disks}")
         vmdir = self.files._get_path_vm(args)
         if os.path.exists(vmdir) is False:
             os.makedirs(vmdir)
